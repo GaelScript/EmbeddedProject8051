@@ -98,9 +98,14 @@ PED_CROSS:
             MOV P0, #04H      ; West Red
 
             ACALL DELAY       ; Delay for pedestrian crossing duration
-WAIT_RELEASE:
-            JB  P2.7, WAIT_RELEASE   ; Wait until the pedestrian button is released
-            RET
+			ACALL DELAY
+			
+			CLR P2.7		  ; Unset bit after delay
+			RET
+			
+;WAIT_RELEASE:
+  ;          JB  P2.7, WAIT_RELEASE   ; Wait until the pedestrian button is released
+ ;           RET
 
 ;-------------------------------------------------
 ; Universal Delay Routine (Triple Nested Loop)
